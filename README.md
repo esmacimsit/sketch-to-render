@@ -9,8 +9,16 @@ This is a design project baseline demonstrating:
 - Controlled generation with ControlNet (Canny)
 - Baseline comparison using standard img2img
 - Reproducible evaluation setup
+- Optional custom LoRA weights on top of ControlNet
 
-**Not included**: Model training, fine-tuning, dataset curation, performance optimization.
+## Custom LoRA
+
+I trained a texture LoRA for Stable Diffusion 1.5 to use with this pipeline: rank 8, 500 steps at 512×512 on a small set of texture images, using kohya-ss `sd-scripts`. The weights and training data are not in this repository.
+
+To use your own LoRA:
+```bash
+python main.py --lora_path /path/to/lora.safetensors --lora_scale 0.7
+```
 
 ## Installation
 ```bash
